@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>BanG Dream! It's MyGO!!!!! - 沉浸式角色與樂曲導覽</title>
+<style type="text/css">
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Microsoft JhengHei", Verdana, Geneva, sans-serif;
+    background-color: #FFFFFF;
+}
+
+#container {
+    width: 1920px;
+    height: 1080px;
+    margin: 0 auto;
+}
+
+#header {
+    width: 1920px;
+    height: 90px;
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #EEEEEE;
+}
+
+#logo {
+    float: left;
+    width: 400px;
+    padding-top: 15px;
+    padding-left: 80px;
+}
+
+#centeredmenu {
+    float: left;
+    width: 1360px;
+    margin: 0;
+    padding: 25px 80px 0 0;
+}
+
+#centeredmenu ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    float: right;
+}
+
+#centeredmenu ul li {
+    margin: 0 12px;
+    padding: 0;
+    float: left;
+}
+
+#centeredmenu ul li a {
+    display: block;
+    margin: 0;
+    padding: 10px 22px;
+    font-size: 18px;
+    line-height: 24px;
+    background: #FFFFFF;
+    text-decoration: none;
+    color: #333333;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#centeredmenu ul li.active a {
+    color: #3B82B6;
+    border-bottom: 3px solid #3B82B6;
+}
+
+#centeredmenu ul li a:hover {
+    background: #3B82B6;
+    color: #FFFFFF;
+}
+
+.page_section {
+    clear: both;
+    width: 1920px;
+    height: 860px;
+    margin-top: 20px;
+    display: none;
+}
+
+.inner_wrapper {
+    width: 1760px;
+    height: 820px;
+    padding: 20px 80px;
+    background-color: #F4FAFD;
+}
+
+.page_header {
+    margin-bottom: 24px;
+    border-left: 8px solid #3B82B6;
+    padding-left: 20px;
+}
+
+.page_header h1 {
+    font-size: 36px;
+    color: #1E3A5F;
+    margin: 0 0 6px 0;
+}
+
+.page_header p {
+    font-size: 17px;
+    color: #555555;
+    margin: 0;
+}
+
+#page_home {
+    display: block;
+    background-color: #DDF0FA;
+}
+
+.banner_left {
+    float: left;
+    width: 860px;
+    height: 860px;
+    background-color: #FFFFFF;
+    text-align: center;
+    overflow: hidden;
+}
+
+.banner_left img {
+    width: 860px;
+    height: 860px;
+    display: block;
+}
+
+.banner_right {
+    float: left;
+    width: 900px;
+    height: 600px;
+    padding: 130px 80px;
+    text-align: left;
+    background-color: #DDF0FA;
+}
+
+.banner_title {
+    font-size: 72px;
+    font-weight: bold;
+    color: #1E3A5F;
+    margin: 50px 0 15px 0;
+    letter-spacing: 8px;
+}
+
+.banner_subtitle {
+    font-size: 24px;
+    font-weight: bold;
+    color: #3B6E8C;
+    letter-spacing: 10px;
+    margin-bottom: 60px;
+}
+
+.banner_slogan {
+    font-size: 28px;
+    font-weight: bold;
+    color: #222222;
+    line-height: 1.7em;
+    margin-bottom: 70px;
+}
+
+.slogan_highlight {
+    color: #2B7CB3;
+}
+
+.btn_yt {
+    display: block;
+    width: 250px;
+    padding: 20px 0;
+    background-color: #5492BE;
+    color: #FFFFFF;
+    text-align: center;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.btn_yt:hover {
+    background-color: #FF0000;
+    color: #FFFFFF;
+}
+
+.char_card, .char_card_last {
+    float: left;
+    box-sizing: border-box;
+    width: 328px;
+    height: 650px;
+    padding: 16px 14px;
+    background-color: #FFFFFF;
+    border: 2px solid #BFE3F2;
+    text-align: center;
+}
+
+.char_card {
+    margin-right: 30px;
+}
+
+.char_card_last {
+    margin-right: 0;
+}
+
+.char_img {
+    width: 296px;
+    height: 340px;
+    margin: 0 auto 18px auto;
+    background-color: #DDF0FA;
+    overflow: hidden;
+}
+
+.char_img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+}
+
+.char_role {
+    font-size: 15px;
+    font-weight: bold;
+    color: #3B82B6;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+}
+
+.char_name {
+    font-size: 26px;
+    font-weight: bold;
+    color: #1E3A5F;
+    margin-bottom: 12px;
+}
+
+.char_desc {
+    font-size: 15px;
+    color: #444444;
+    line-height: 1.6em;
+    text-align: left;
+    padding: 0 10px;
+}
+
+.char_tag {
+    font-weight: bold;
+    color: #D9534F;
+}
+
+.ep_col_left {
+    float: left;
+    width: 850px;
+    margin-right: 60px;
+}
+
+.ep_col_right {
+    float: left;
+    width: 850px;
+}
+
+.ep_row {
+    width: 820px;
+    height: 52px;
+    line-height: 52px;
+    padding: 0 15px;
+    margin-bottom: 14px;
+    background-color: #FFFFFF;
+    border: 1px solid #BFE3F2;
+}
+
+.ep_row_final {
+    width: 816px;
+    height: 52px;
+    line-height: 52px;
+    padding: 0 15px;
+    margin-bottom: 14px;
+    background-color: #E6F4FA;
+    border: 2px solid #2B7CB3;
+}
+
+.ep_num {
+    float: left;
+    width: 115px;
+    font-size: 17px;
+    font-weight: bold;
+    color: #2B7CB3;
+}
+
+.ep_title {
+    float: left;
+    width: 525px;
+    font-size: 17px;
+    color: #222222;
+    font-weight: bold;
+}
+
+.ep_link {
+    float: right;
+    width: 160px;
+    text-align: right;
+}
+
+.ep_link a {
+    display: inline-block;
+    padding: 0 16px;
+    height: 34px;
+    line-height: 34px;
+    background-color: #5492BE;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.ep_link a:hover {
+    background-color: #FF0000;
+}
+
+.song_row_clear {
+    clear: both;
+    height: 22px;
+}
+
+.song_card, .song_card_last {
+    float: left;
+    box-sizing: border-box;
+    width: 419px;
+    height: 335px;
+    padding: 16px;
+    background-color: #FFFFFF;
+    border: 2px solid #BFE3F2;
+}
+
+.song_card {
+    margin-right: 28px;
+}
+
+.song_card_last {
+    margin-right: 0;
+}
+
+.song_top {
+    height: 126px;
+    margin-bottom: 12px;
+}
+
+.song_cover {
+    float: left;
+    width: 126px;
+    height: 126px;
+    margin-right: 14px;
+    background-color: #DDF0FA;
+    border: 1px solid #BFE3F2;
+    overflow: hidden;
+    text-align: center;
+    line-height: 126px;
+    font-size: 12px;
+    color: #3B82B6;
+    font-weight: bold;
+}
+
+.song_cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.song_meta {
+    float: left;
+    width: 241px;
+    padding-top: 6px;
+}
+
+.song_badge {
+    font-size: 12px;
+    font-weight: bold;
+    color: #3B82B6;
+    margin-bottom: 6px;
+}
+
+.song_name {
+    font-size: 21px;
+    font-weight: bold;
+    color: #1E3A5F;
+    line-height: 1.3em;
+    margin-bottom: 4px;
+}
+
+.song_sub {
+    font-size: 13px;
+    color: #666666;
+}
+
+.song_context {
+    clear: both;
+    font-size: 13.5px;
+    color: #333333;
+    line-height: 1.55em;
+    height: 112px;
+    margin-bottom: 10px;
+}
+
+.lyric_quote {
+    color: #2B7CB3;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.btn_listen {
+    display: block;
+    width: 100%;
+    padding: 9px 0;
+    background-color: #5492BE;
+    color: #FFFFFF;
+    text-align: center;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.btn_listen:hover {
+    background-color: #FF0000;
+}
+
+.ext_box_single {
+    width: 1680px;
+    height: 580px;
+    margin: 0 auto;
+    padding: 35px 40px;
+    background-color: #1E2433;
+    color: #FFFFFF;
+    border: 2px solid #8B2635;
+}
+
+.ext_img_left {
+    float: left;
+    width: 920px;
+    height: 580px;
+    margin-right: 50px;
+    background-color: #121620;
+    text-align: center;
+    line-height: 580px;
+    color: #FFFFFF;
+}
+
+.ext_info_right {
+    float: left;
+    width: 710px;
+    padding-top: 75px;
+}
+
+.ext_tag_dark {
+    font-size: 16px;
+    font-weight: bold;
+    color: #E06C75;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.ext_title {
+    font-size: 42px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.ext_desc {
+    font-size: 18px;
+    line-height: 1.8em;
+    color: #E2E8F0;
+    margin-bottom: 45px;
+}
+
+.btn_mujica {
+    display: inline-block;
+    padding: 18px 40px;
+    background-color: #8B2635;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 19px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.btn_mujica:hover {
+    background-color: #B83246;
+}
+
+#footer {
+    clear: both;
+    width: 1760px;
+    height: 64px;
+    margin-top: 20px;
+    padding: 25px 80px 0 80px;
+    border-top: 1px solid #CCCCCC;
+    font-size: 14px;
+    color: #666666;
+}
+
+.footer_left {
+    float: left;
+    width: 50%;
+}
+
+.footer_right {
+    float: left;
+    width: 50%;
+    text-align: right;
+}
+
+.social_links {
+    padding-top: 22px;
+}
+
+.social_links a {
+    color: #333333;
+    text-decoration: none;
+    font-weight: bold;
+    margin-right: 22px;
+    font-size: 16px;
+}
+
+.social_links a:hover {
+    color: #3B82B6;
+}
+</style>
+
+<script type="text/javascript">
+function showPage(pageId, navId) {
+    var pages = ['page_home', 'page_characters', 'page_episodes', 'page_songs', 'page_extension'];
+    for (var i = 0; i < pages.length; i++) {
+        document.getElementById(pages[i]).style.display = 'none';
+    }
+
+    document.getElementById(pageId).style.display = 'block';
+
+    var navs = ['nav_home', 'nav_characters', 'nav_episodes', 'nav_songs', 'nav_extension'];
+    for (var j = 0; j < navs.length; j++) {
+        document.getElementById(navs[j]).className = '';
+    }
+    document.getElementById(navId).className = 'active';
+}
+</script>
+</head>
+
+<body>
+<div id="container">
+
+    <div id="header">
+        <div id="logo">
+            <a href="javascript:void(0)" onclick="showPage('page_home', 'nav_home')">
+                <img src="MyGO!!!!!_logo.png" alt="It's MyGO!!!!! Logo" width="200" height="60" border="0" />
+            </a>
+        </div>
+
+        <div id="centeredmenu">
+            <ul>
+                <li id="nav_home" class="active">
+                    <a href="javascript:void(0)" onclick="showPage('page_home', 'nav_home')">首頁</a>
+                </li>
+                <li id="nav_characters">
+                    <a href="javascript:void(0)" onclick="showPage('page_characters', 'nav_characters')">人物介紹</a>
+                </li>
+                <li id="nav_episodes">
+                    <a href="javascript:void(0)" onclick="showPage('page_episodes', 'nav_episodes')">劇集與集名</a>
+                </li>
+                <li id="nav_songs">
+                    <a href="javascript:void(0)" onclick="showPage('page_songs', 'nav_songs')">樂曲鑑賞</a>
+                </li>
+                <li id="nav_extension">
+                    <a href="javascript:void(0)" onclick="showPage('page_extension', 'nav_extension')">作品延伸</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="page_home" class="page_section">
+        <div class="banner_left">
+            <img src="MAYOIUTA.png" alt="迷星叫主視覺" border="0" />
+        </div>
+
+        <div class="banner_right">
+            <div class="banner_title">迷星叫</div>
+            <div class="banner_subtitle">MAYOIUTA</div>
+            <div class="banner_slogan">
+                迷子でもいい、<br />
+                <span class="slogan_highlight">迷子でも進め。</span>
+            </div>
+            <a href="https://youtu.be/w-Gvclnnfpc?si=70VMUKY-Q1DPDmrP" target="_blank" class="btn_yt">前往 YouTube 聆聽</a>
+        </div>
+    </div>
+
+    <div id="page_characters" class="page_section">
+        <div class="inner_wrapper">
+            <div class="page_header">
+                <h1>人物介紹 CHARACTERS</h1>
+                <p>釐清五位主角的性格定位與樂團分工，認識在迷惘中仍選擇前行的少女們</p>
+            </div>
+
+            <div class="char_card">
+                <div class="char_img"><img src="BanG_Dream!_It's_MyGO!!!!!_Tomori.png" alt="高松燈" /></div>
+                <div class="char_role">VOCAL / 主唱</div>
+                <div class="char_name">高松 燈</div>
+                <div class="char_desc">
+                    羽丘女子學園一年級。內向敏感、不擅長與人交際，習慣將心聲寫進筆記本。<br /><br />
+                    <span class="char_tag">關鍵詞：</span>吶喊般的歌聲、收集創可貼與石頭。
+                </div>
+            </div>
+
+            <div class="char_card">
+                <div class="char_img"><img src="BanG_Dream!_It's_MyGO!!!!!_Anon.png" alt="千早愛音" /></div>
+                <div class="char_role">GUITAR / 吉他</div>
+                <div class="char_name">千早 愛音</div>
+                <div class="char_desc">
+                    羽丘女子學園一年級。外表開朗愛慕虛榮，從英國留學歸國後為了出風頭而主動提議組樂團。<br /><br />
+                    <span class="char_tag">關鍵詞：</span>樂團發起人、行動派氣氛製造者。
+                </div>
+            </div>
+
+            <div class="char_card">
+                <div class="char_img"><img src="BanG_Dream!_It's_MyGO!!!!!_Rana.png" alt="要樂奈" /></div>
+                <div class="char_role">GUITAR / 主音吉他</div>
+                <div class="char_name">要 樂奈</div>
+                <div class="char_desc">
+                    花咲川女子學園國中部三年級。神出鬼沒的天才吉他少女，只憑直覺與「有趣的女人」行動。<br /><br />
+                    <span class="char_tag">關鍵詞：</span>野貓系天才、最愛抹茶聖代。
+                </div>
+            </div>
+
+            <div class="char_card">
+                <div class="char_img"><img src="BanG_Dream!_It's_MyGO!!!!!_Soyo.png" alt="長崎爽世" /></div>
+                <div class="char_role">BASS / 貝斯</div>
+                <div class="char_name">長崎 爽世</div>
+                <div class="char_desc">
+                    月之森女子學園一年級。舉止優雅溫柔的大家閨秀，內心卻對過去的樂團「CRYCHIC」有著強烈執著。<br /><br />
+                    <span class="char_tag">關鍵詞：</span>溫柔面具下的執念、貝斯手。
+                </div>
+            </div>
+
+            <div class="char_card_last">
+                <div class="char_img"><img src="BanG_Dream!_It's_MyGO!!!!!_Taki.png" alt="椎名立希" /></div>
+                <div class="char_role">DRUMS / 鼓手</div>
+                <div class="char_name">椎名 立希</div>
+                <div class="char_desc">
+                    花咲川女子學園一年級。性格直率、對音樂極度嚴格，在 Livehouse「RiNG」打工並負責樂團作曲。<br /><br />
+                    <span class="char_tag">關鍵詞：</span>絕對守護燈、刀子嘴豆腐心。
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="page_episodes" class="page_section">
+        <div class="inner_wrapper">
+            <div class="page_header">
+                <h1>劇集與集名 EPISODES</h1>
+                <p>全 13 話標題一覽與 YouTube 官方頻道線上看入口</p>
+            </div>
+
+            <div class="ep_col_left">
+                <div class="ep_row"><div class="ep_num">#01</div><div class="ep_title">羽丘的怪女生</div><div class="ep_link"><a href="https://youtu.be/WOrYBIYIwyk?si=eP8sly0WmnAsywxd" target="_blank">YOUTUBE 線上看</a></div></div>
+                <div class="ep_row"><div class="ep_num">#02</div><div class="ep_title">不會再邀妳了</div><div class="ep_link"><a href="https://youtu.be/WOrYBIYIwyk?si=T1Vs26GZAjpnSHBh&t=1430" target="_blank">YOUTUBE 線上看</a></div></div>
+                <div class="ep_row"><div class="ep_num">#03</div><div class="ep_title">CRYCHIC</div><div class="ep_link"><a href="https://youtu.be/WOrYBIYIwyk?si=pr3SC6F-6kq5_t8n&t=2850" target="_blank">YOUTUBE 線上看</a></div></div>
+                <div class="ep_row"><div class="ep_num">#04</div><div class="ep_title">一輩子喔！？</div><div class="ep_link"><a href="https://youtu.be/ijdspfPMzYc?si=5e9WwhSBF21075ke" target="_blank">YOUTUBE 線上看</a></div></div>
+                <div class="ep_row"><div class="ep_num">#05</div><div class="ep_title">我沒有逃避！</div><div class="ep_link"><a href="https://youtu.be/zfA0zRAkAdk?si=pY0SiiOU6ywAdY9v" target="_blank">YOUTUBE 線上看</a></div></div>
+                <div class="ep_row"><div class="ep_num">#06</div><div class="ep_title">怎麼事到如今</div><div class="ep_link"><a href="https://youtu.be/UwgyEoB9vU8?si=qE-h-AZXbwkN5JvB" target="_blank">YOUTUBE 線上看</a></div></div>
+                <div class="ep_row"><div class="ep_num">#07</div><div class="ep_title">就算今天的演唱會結束</div><div class="ep_link"><a href="https://youtu.be/rlY2b3TIYPs?si=rJeTHrr6qk4esZa0" target="_blank">YOUTUBE 線上看</a></div></div>
+            </div>
+
+            <div class="ep_col_right">
+                <div class="ep_row"><div class="ep_num">#08</div><div class="ep_title">為什麼</div><div class="ep_link"><a href="https://youtu.be/mfboDpl88QY?si=VSVxJwODkH6p6IXx" target="_blank">YOUTUBE 線上看</a></div></div>
+                <div class="ep_row"><div class="ep_num">#09</div><div class="ep_title">解散</div><div class="ep_link"><a href="https://youtu.be/ySjYENzyZmY?si=_Jiwb_42-mp3b1Jw" target="_blank">YOUTUBE 線上看</a></div></div>
+                <div class="ep_row"><div class="ep_num">#10</div><div class="ep_title">一直迷失著</div><div class="ep_link"><a href="https://youtu.be/bLWDIYpGcEI?si=C4qSicuzTbmhEoSO" target="_blank">YOUTUBE 線上看</a></div></div>
+                <div class="ep_row"><div class="ep_num">#11</div><div class="ep_title">即使如此</div><div class="ep_link"><a href="https://youtu.be/gAFDVnhX24o?si=8-wsU80TgXr_8crT" target="_blank">YOUTUBE 線上看</a></div></div>
+                <div class="ep_row"><div class="ep_num">#12</div><div class="ep_title">It's my go!!!!!</div><div class="ep_link"><a href="https://youtu.be/wei3payuSi8?si=bAJetFOfC9kXE6VO" target="_blank">YOUTUBE 線上看</a></div></div>
+                <div class="ep_row_final"><div class="ep_num">#13</div><div class="ep_title">唯一能相信的只有自己</div><div class="ep_link"><a href="https://youtu.be/uQ3_PvPCNnI?si=_gqDYkWI0THQqthr" target="_blank">YOUTUBE 線上看</a></div></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="page_songs" class="page_section">
+        <div class="inner_wrapper">
+            <div class="page_header">
+                <h1>樂曲鑑賞 DISCOGRAPHY</h1>
+                <p>收錄《BanG Dream! It's MyGO!!!!!》動畫中登場的片頭曲、片尾曲與劇中插曲（共 8 首）</p>
+            </div>
+
+            <div class="song_card">
+                <div class="song_top">
+                    <div class="song_cover"><img src="壱雫空.jpg" /></div>
+                    <div class="song_meta">
+                        <div class="song_badge">動畫 OP / 片頭曲</div>
+                        <div class="song_name">《壱雫空》</div>
+                        <div class="song_sub">Hitoshizuku</div>
+                    </div>
+                </div>
+                <div class="song_context">
+                    <span class="lyric_quote">「雨過天晴後落下的那一滴曙光。」</span>
+                    全劇片頭曲，節奏明快熱血的疾走系搖滾，象徵少年少女在迷惘與陰霾之中仍渴望看見希望的起點。
+                </div>
+                <a href="https://www.youtube.com/results?search_query=It%27s+MyGO+壱雫空" target="_blank" class="btn_listen">前往 YouTube 試聽《壱雫空》</a>
+            </div>
+
+            <div class="song_card">
+                <div class="song_top">
+                    <div class="song_cover"><img src="1400x1400bb.jpg" /></div>
+                    <div class="song_meta">
+                        <div class="song_badge">第 3 話插曲 / CRYCHIC</div>
+                        <div class="song_name">《人間になりたいうた》</div>
+                        <div class="song_sub">想成為人類的歌</div>
+                    </div>
+                </div>
+                <div class="song_context">
+                    <span class="lyric_quote">「想成為人類的歌。」</span>
+                    高松燈與豐川祥子組建前樂團「CRYCHIC」時創作的第一首歌。帶著青澀與純粹，燈第一次唱出自己的心聲。
+                </div>
+                <a href="https://www.youtube.com/results?search_query=CRYCHIC+人間になりたいうた" target="_blank" class="btn_listen">前往 YouTube 試聽《人間になりたいうた》</a>
+            </div>
+
+            <div class="song_card">
+                <div class="song_top">
+                    <div class="song_cover"><img src="碧天伴走.jpg" /></div>
+                    <div class="song_meta">
+                        <div class="song_badge">第 7 話插曲 / 原創曲</div>
+                        <div class="song_name">《碧天伴走》</div>
+                        <div class="song_sub">Hekitenbansou</div>
+                    </div>
+                </div>
+                <div class="song_context">
+                    <span class="lyric_quote">「與你並肩奔跑在晴朗藍天下。」</span>
+                    愛音為了讓樂團擁有新歌而主動推動製作，立希作曲、燈寫詞。充滿陽光與活力，象徵燈與愛音建立起的信任。
+                </div>
+                <a href="https://www.youtube.com/results?search_query=It%27s+MyGO+碧天伴走" target="_blank" class="btn_listen">前往 YouTube 試聽《碧天伴走》</a>
+            </div>
+
+            <div class="song_card_last">
+                <div class="song_top">
+                    <div class="song_cover"><img src="春日影.jpg"/></div>
+                    <div class="song_meta">
+                        <div class="song_badge">第 3、7 話插曲 / 轉折點</div>
+                        <div class="song_name">《春日影》</div>
+                        <div class="song_sub">Haruhikage</div>
+                    </div>
+                </div>
+                <div class="song_context">
+                    <span class="lyric_quote">「為什麼要演奏春日影！」</span>
+                    原為 CRYCHIC 的重要曲目。第 7 話 Live 上因樂奈臨時彈出前奏而被迫演奏，引爆祥子崩潰與爽世壓抑已久的情感。
+                </div>
+                <a href="https://www.youtube.com/results?search_query=It%27s+MyGO+春日影" target="_blank" class="btn_listen">前往 YouTube 試聽《春日影》</a>
+            </div>
+
+            <div class="song_row_clear"></div>
+
+            <div class="song_card">
+                <div class="song_top">
+                    <div class="song_cover"><img src="詩超絆.jpg"/></div>
+                    <div class="song_meta">
+                        <div class="song_badge">第 10 話插曲 / 靈魂重聚</div>
+                        <div class="song_name">《詩超絆》</div>
+                        <div class="song_sub">Utakotoba</div>
+                    </div>
+                </div>
+                <div class="song_context">
+                    <span class="lyric_quote">「用超越語言的詩篇，將破碎的心重新連繫。」</span>
+                    樂團瀕臨解散之際，燈以近乎哭喊的真摯朗誦唱出心聲，一一將散落的五人拉回舞台合奏，重新凝聚彼此。
+                </div>
+                <a href="https://www.youtube.com/results?search_query=It%27s+MyGO+詩超絆" target="_blank" class="btn_listen">前往 YouTube 試聽《詩超絆》</a>
+            </div>
+
+            <div class="song_card">
+                <div class="song_top">
+                    <div class="song_cover"><img src="MAYOIUTA.png"/></div>
+                    <div class="song_meta">
+                        <div class="song_badge">第 12 話插曲 / 原點曲</div>
+                        <div class="song_name">《迷星叫》</div>
+                        <div class="song_sub">Mayoiuta</div>
+                    </div>
+                </div>
+                <div class="song_context">
+                    <span class="lyric_quote">「迷子でもいい、迷子でも進め。」</span>
+                    五人和解後正式以「MyGO!!!!!」名義舉辦正式 Live 的首曲，將迷惘化為嘶吼前進的起點，正式確立樂團靈魂。
+                </div>
+                <a href="https://youtu.be/w-Gvclnnfpc?si=70VMUKY-Q1DPDmrP" target="_blank" class="btn_listen">前往 YouTube 試聽《迷星叫》</a>
+            </div>
+
+            <div class="song_card">
+                <div class="song_top">
+                    <div class="song_cover"><img src="迷路日々.jpg"/></div>
+                    <div class="song_meta">
+                        <div class="song_badge">第 12 話插曲 / 壓軸曲</div>
+                        <div class="song_name">《迷路日々》</div>
+                        <div class="song_sub">Melody</div>
+                    </div>
+                </div>
+                <div class="song_context">
+                    <span class="lyric_quote">「一輩子迷失在一起的旋律。」</span>
+                    緊接在《迷星叫》之後演唱的壓軸曲。象徵五人不再執著於「一輩子不迷失」，而是決定攜手在迷惘中前行的起點。
+                </div>
+                <a href="https://www.youtube.com/results?search_query=It%27s+MyGO+迷路日々" target="_blank" class="btn_listen">前往 YouTube 試聽《迷路日々》</a>
+            </div>
+
+            <div class="song_card_last">
+                <div class="song_top">
+                    <div class="song_cover"><img src="栞.jpg" alt="栞封面" /></div>
+                    <div class="song_meta">
+                        <div class="song_badge">動畫 ED / 片尾曲</div>
+                        <div class="song_name">《栞》</div>
+                        <div class="song_sub">Shiori</div>
+                    </div>
+                </div>
+                <div class="song_context">
+                    <span class="lyric_quote">「夾在故事書頁裡溫柔的書籤。」</span>
+                    全劇片尾曲，整部動畫最溫柔治癒的抒情曲，在每集劇末靜靜撫平沉重的情感衝擊，陪伴觀眾回味餘韻。
+                </div>
+                <a href="https://www.youtube.com/results?search_query=It%27s+MyGO+栞" target="_blank" class="btn_listen">前往 YouTube 試聽《栞》</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="page_extension" class="page_section">
+        <div class="inner_wrapper">
+            <div class="page_header">
+                <h1>作品延伸 PROJECT EXTENSION</h1>
+                <p>串接續作動畫《BanG Dream! Ave Mujica》世界觀</p>
+            </div>
+
+            <div class="ext_box_single">
+                <div class="ext_img_left">
+                    <img src="avemujika.png" width="920" height="580" />
+                </div>
+                <div class="ext_info_right">
+                    <div class="ext_tag_dark">SEQUEL ANIME / 續作動畫連動</div>
+                    <div class="ext_title">《BanG Dream! Ave Mujica》</div>
+                    <div class="ext_desc">
+                        緊接《It's MyGO!!!!!》第 13 話之後的全新物語。以豐川祥子為核心組成的假面歌劇樂團「Ave Mujica」，揭開華麗舞台背後更深沉的秘密與羈絆，延續少女們命運交織的樂章。
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=BanG+Dream+Ave+Mujica+PV" target="_blank" class="btn_mujica">前往Ave Mujica主題網站</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer">
+        <div class="footer_left">
+            <div class="social_links">
+                <a href="https://x.com/bang_dream_mygo" target="_blank">X</a>
+                <a href="https://www.instagram.com/popular/my-go-%E5%8F%B0%E7%81%A3/" target="_blank">IG</a>
+                <a href="https://www.youtube.com/@bang_dream_mygo" target="_blank">YouTube</a>
+            </div>
+        </div>
+
+        <div class="footer_right">
+            <p style="margin:0;"><strong>QUICK LINK</strong></p>
+            <p style="margin:5px 0 0 0;">©BanG Dream! Project</p>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>
