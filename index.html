@@ -2,6 +2,7 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BanG Dream! It's MyGO!!!!! - 沉浸式角色與樂曲導覽</title>
 <style type="text/css">
 body {
@@ -27,14 +28,23 @@ body {
 #logo {
     float: left;
     width: 400px;
-    padding-top: 15px;
-    padding-left: 80px;
+    padding: 15px 0 0 80px;
+}
+
+.menu-btn {
+    display: none;
+    font-size: 26px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 12px 20px;
+    background: #3B82B6;
+    color: #FFFFFF;
+    text-align: center;
 }
 
 #centeredmenu {
     float: left;
     width: 1360px;
-    margin: 0;
     padding: 25px 80px 0 0;
 }
 
@@ -47,13 +57,11 @@ body {
 
 #centeredmenu ul li {
     margin: 0 12px;
-    padding: 0;
     float: left;
 }
 
 #centeredmenu ul li a {
     display: block;
-    margin: 0;
     padding: 10px 22px;
     font-size: 18px;
     line-height: 24px;
@@ -117,7 +125,6 @@ body {
     width: 860px;
     height: 860px;
     background-color: #FFFFFF;
-    text-align: center;
     overflow: hidden;
 }
 
@@ -132,7 +139,6 @@ body {
     width: 900px;
     height: 600px;
     padding: 130px 80px;
-    text-align: left;
     background-color: #DDF0FA;
 }
 
@@ -160,9 +166,7 @@ body {
     margin-bottom: 70px;
 }
 
-.slogan_highlight {
-    color: #2B7CB3;
-}
+.slogan_highlight { color: #2B7CB3; }
 
 .btn_yt {
     display: block;
@@ -177,10 +181,7 @@ body {
     letter-spacing: 2px;
 }
 
-.btn_yt:hover {
-    background-color: #FF0000;
-    color: #FFFFFF;
-}
+.btn_yt:hover { background-color: #FF0000; }
 
 .char_card, .char_card_last {
     float: left;
@@ -191,15 +192,10 @@ body {
     background-color: #FFFFFF;
     border: 2px solid #BFE3F2;
     text-align: center;
-}
-
-.char_card {
     margin-right: 30px;
 }
 
-.char_card_last {
-    margin-right: 0;
-}
+.char_card_last { margin-right: 0; }
 
 .char_img {
     width: 296px;
@@ -245,20 +241,17 @@ body {
     color: #D9534F;
 }
 
-.ep_col_left {
-    float: left;
-    width: 850px;
-    margin-right: 60px;
-}
-
-.ep_col_right {
+.ep_col_left, .ep_col_right {
     float: left;
     width: 850px;
 }
 
-.ep_row {
-    width: 820px;
-    height: 52px;
+.ep_col_left { margin-right: 60px; }
+
+.ep_row, .ep_row_final {
+    box-sizing: border-box;
+    width: 850px;
+    height: 54px;
     line-height: 52px;
     padding: 0 15px;
     margin-bottom: 14px;
@@ -267,13 +260,9 @@ body {
 }
 
 .ep_row_final {
-    width: 816px;
-    height: 52px;
-    line-height: 52px;
-    padding: 0 15px;
-    margin-bottom: 14px;
     background-color: #E6F4FA;
     border: 2px solid #2B7CB3;
+    line-height: 50px;
 }
 
 .ep_num {
@@ -310,9 +299,7 @@ body {
     font-weight: bold;
 }
 
-.ep_link a:hover {
-    background-color: #FF0000;
-}
+.ep_link a:hover { background-color: #FF0000; }
 
 .song_row_clear {
     clear: both;
@@ -327,15 +314,10 @@ body {
     padding: 16px;
     background-color: #FFFFFF;
     border: 2px solid #BFE3F2;
-}
-
-.song_card {
     margin-right: 28px;
 }
 
-.song_card_last {
-    margin-right: 0;
-}
+.song_card_last { margin-right: 0; }
 
 .song_top {
     height: 126px;
@@ -350,11 +332,6 @@ body {
     background-color: #DDF0FA;
     border: 1px solid #BFE3F2;
     overflow: hidden;
-    text-align: center;
-    line-height: 126px;
-    font-size: 12px;
-    color: #3B82B6;
-    font-weight: bold;
 }
 
 .song_cover img {
@@ -418,9 +395,7 @@ body {
     font-weight: bold;
 }
 
-.btn_listen:hover {
-    background-color: #FF0000;
-}
+.btn_listen:hover { background-color: #FF0000; }
 
 .ext_box_single {
     width: 1680px;
@@ -438,9 +413,6 @@ body {
     height: 580px;
     margin-right: 50px;
     background-color: #121620;
-    text-align: center;
-    line-height: 580px;
-    color: #FFFFFF;
 }
 
 .ext_info_right {
@@ -481,9 +453,7 @@ body {
     letter-spacing: 1px;
 }
 
-.btn_mujica:hover {
-    background-color: #B83246;
-}
+.btn_mujica:hover { background-color: #B83246; }
 
 #footer {
     clear: both;
@@ -496,20 +466,14 @@ body {
     color: #666666;
 }
 
-.footer_left {
+.footer_left, .footer_right {
     float: left;
     width: 50%;
 }
 
-.footer_right {
-    float: left;
-    width: 50%;
-    text-align: right;
-}
+.footer_right { text-align: right; }
 
-.social_links {
-    padding-top: 22px;
-}
+.social_links { padding-top: 22px; }
 
 .social_links a {
     color: #333333;
@@ -519,18 +483,233 @@ body {
     font-size: 16px;
 }
 
-.social_links a:hover {
-    color: #3B82B6;
+.social_links a:hover { color: #3B82B6; }
+
+@media screen and (max-width: 768px) {
+    #container, #header, .page_section {
+        width: 100%;
+        height: auto;
+        margin-top: 0;
+        border-bottom: none;
+    }
+
+    #logo {
+        float: none;
+        width: 100%;
+        padding: 12px 0;
+        text-align: center;
+    }
+
+    .menu-btn { display: block; }
+
+    #centeredmenu {
+        float: none;
+        width: 100%;
+        padding: 0;
+        background: #3B82B6;
+    }
+
+    #centeredmenu ul {
+        display: none;
+        float: none;
+        width: 100%;
+    }
+
+    #centeredmenu ul.active { display: block; }
+
+    #centeredmenu ul li {
+        float: none;
+        margin: 0;
+        border-top: 1px solid #5AA0D1;
+    }
+
+    #centeredmenu ul li a {
+        padding: 14px 20px;
+        font-size: 17px;
+        background: #3B82B6;
+        color: #FFFFFF;
+        text-align: center;
+    }
+
+    #centeredmenu ul li.active a {
+        background: #1E3A5F;
+        color: #FFFFFF;
+        border-bottom: none;
+    }
+
+    #centeredmenu ul li a:hover { background: #2B628C; }
+
+    .inner_wrapper {
+        box-sizing: border-box;
+        width: 100%;
+        height: auto;
+        padding: 20px 16px;
+        overflow: hidden;
+    }
+
+    .page_header h1 { font-size: 26px; }
+    .page_header p { font-size: 14px; }
+
+    .banner_left, .banner_right {
+        float: none;
+        width: 100%;
+        height: auto;
+    }
+
+    .banner_left img, .ext_img_left img {
+        width: 100%;
+        height: auto;
+    }
+
+    .banner_right {
+        box-sizing: border-box;
+        padding: 35px 24px;
+        text-align: center;
+    }
+
+    .banner_title {
+        font-size: 44px;
+        margin: 0 0 10px 0;
+        letter-spacing: 4px;
+    }
+
+    .banner_subtitle {
+        font-size: 18px;
+        letter-spacing: 6px;
+        margin-bottom: 25px;
+    }
+
+    .banner_slogan {
+        font-size: 20px;
+        margin-bottom: 30px;
+    }
+
+    .btn_yt {
+        margin: 0 auto;
+        width: 80%;
+        max-width: 280px;
+    }
+
+    .char_card, .char_card_last, .song_card, .song_card_last {
+        float: none;
+        width: 100%;
+        height: auto;
+        margin: 0 0 18px 0;
+    }
+
+    .char_img {
+        width: 240px;
+        height: 280px;
+    }
+
+    .ep_col_left, .ep_col_right {
+        float: none;
+        width: 100%;
+        margin-right: 0;
+    }
+
+    .ep_row, .ep_row_final {
+        width: 100%;
+        height: auto;
+        line-height: 1.5em;
+        padding: 12px;
+        overflow: hidden;
+    }
+
+    .ep_num {
+        width: 55px;
+        font-size: 15px;
+    }
+
+    .ep_title {
+        width: calc(100% - 165px);
+        font-size: 15px;
+    }
+
+    .ep_link { width: 110px; }
+
+    .ep_link a {
+        padding: 0 10px;
+        font-size: 12px;
+    }
+
+    .song_row_clear { display: none; }
+
+    .song_top {
+        height: auto;
+        overflow: hidden;
+    }
+
+    .song_cover {
+        width: 96px;
+        height: 96px;
+    }
+
+    .song_meta { width: calc(100% - 110px); }
+
+    .song_context {
+        height: auto;
+        margin: 10px 0 14px 0;
+    }
+
+    .ext_box_single {
+        box-sizing: border-box;
+        width: 100%;
+        height: auto;
+        padding: 20px;
+    }
+
+    .ext_img_left, .ext_info_right {
+        float: none;
+        width: 100%;
+        height: auto;
+        margin-right: 0;
+    }
+
+    .ext_info_right { padding-top: 24px; }
+    .ext_title { font-size: 28px; }
+
+    .ext_desc {
+        font-size: 15px;
+        margin-bottom: 25px;
+    }
+
+    .btn_mujica {
+        display: block;
+        text-align: center;
+        padding: 15px 20px;
+        font-size: 16px;
+    }
+
+    #footer, .footer_left, .footer_right {
+        box-sizing: border-box;
+        float: none;
+        width: 100%;
+        height: auto;
+        text-align: center;
+    }
+
+    #footer { padding: 20px; }
+
+    .social_links {
+        padding-top: 0;
+        margin-bottom: 12px;
+    }
+
+    .social_links a { margin: 0 12px; }
 }
 </style>
 
 <script type="text/javascript">
+function toggleMenu() {
+    document.getElementById("menu").classList.toggle("active");
+}
+
 function showPage(pageId, navId) {
     var pages = ['page_home', 'page_characters', 'page_episodes', 'page_songs', 'page_extension'];
     for (var i = 0; i < pages.length; i++) {
         document.getElementById(pages[i]).style.display = 'none';
     }
-
     document.getElementById(pageId).style.display = 'block';
 
     var navs = ['nav_home', 'nav_characters', 'nav_episodes', 'nav_songs', 'nav_extension'];
@@ -538,6 +717,10 @@ function showPage(pageId, navId) {
         document.getElementById(navs[j]).className = '';
     }
     document.getElementById(navId).className = 'active';
+
+    if (window.innerWidth <= 768) {
+        document.getElementById("menu").classList.remove("active");
+    }
 }
 </script>
 </head>
@@ -548,34 +731,26 @@ function showPage(pageId, navId) {
     <div id="header">
         <div id="logo">
             <a href="javascript:void(0)" onclick="showPage('page_home', 'nav_home')">
-                <img src="MyGO!!!!!_logo.png" alt="It's MyGO!!!!! Logo" width="200" height="60" border="0" />
+                <img src="MyGO!!!!!_logo.png" alt="It's MyGO!!!!! Logo" width="200" height="60" />
             </a>
         </div>
 
+        <div class="menu-btn" onclick="toggleMenu()">☰ 選單</div>
+
         <div id="centeredmenu">
-            <ul>
-                <li id="nav_home" class="active">
-                    <a href="javascript:void(0)" onclick="showPage('page_home', 'nav_home')">首頁</a>
-                </li>
-                <li id="nav_characters">
-                    <a href="javascript:void(0)" onclick="showPage('page_characters', 'nav_characters')">人物介紹</a>
-                </li>
-                <li id="nav_episodes">
-                    <a href="javascript:void(0)" onclick="showPage('page_episodes', 'nav_episodes')">劇集與集名</a>
-                </li>
-                <li id="nav_songs">
-                    <a href="javascript:void(0)" onclick="showPage('page_songs', 'nav_songs')">樂曲鑑賞</a>
-                </li>
-                <li id="nav_extension">
-                    <a href="javascript:void(0)" onclick="showPage('page_extension', 'nav_extension')">作品延伸</a>
-                </li>
+            <ul id="menu">
+                <li id="nav_home" class="active"><a href="javascript:void(0)" onclick="showPage('page_home', 'nav_home')">首頁</a></li>
+                <li id="nav_characters"><a href="javascript:void(0)" onclick="showPage('page_characters', 'nav_characters')">人物介紹</a></li>
+                <li id="nav_episodes"><a href="javascript:void(0)" onclick="showPage('page_episodes', 'nav_episodes')">劇集與集名</a></li>
+                <li id="nav_songs"><a href="javascript:void(0)" onclick="showPage('page_songs', 'nav_songs')">樂曲鑑賞</a></li>
+                <li id="nav_extension"><a href="javascript:void(0)" onclick="showPage('page_extension', 'nav_extension')">作品延伸</a></li>
             </ul>
         </div>
     </div>
 
     <div id="page_home" class="page_section">
         <div class="banner_left">
-            <img src="MAYOIUTA.png" alt="迷星叫主視覺" border="0" />
+            <img src="MAYOIUTA.png" alt="迷星叫主視覺" />
         </div>
 
         <div class="banner_right">
@@ -685,7 +860,7 @@ function showPage(pageId, navId) {
 
             <div class="song_card">
                 <div class="song_top">
-                    <div class="song_cover"><img src="壱雫空.jpg" /></div>
+                    <div class="song_cover"><img src="壱雫空.jpg" alt="壱雫空" /></div>
                     <div class="song_meta">
                         <div class="song_badge">動畫 OP / 片頭曲</div>
                         <div class="song_name">《壱雫空》</div>
@@ -701,7 +876,7 @@ function showPage(pageId, navId) {
 
             <div class="song_card">
                 <div class="song_top">
-                    <div class="song_cover"><img src="1400x1400bb.jpg" /></div>
+                    <div class="song_cover"><img src="1400x1400bb.jpg" alt="人間になりたいうた" /></div>
                     <div class="song_meta">
                         <div class="song_badge">第 3 話插曲 / CRYCHIC</div>
                         <div class="song_name">《人間になりたいうた》</div>
@@ -717,7 +892,7 @@ function showPage(pageId, navId) {
 
             <div class="song_card">
                 <div class="song_top">
-                    <div class="song_cover"><img src="碧天伴走.jpg" /></div>
+                    <div class="song_cover"><img src="碧天伴走.jpg" alt="碧天伴走" /></div>
                     <div class="song_meta">
                         <div class="song_badge">第 7 話插曲 / 原創曲</div>
                         <div class="song_name">《碧天伴走》</div>
@@ -733,7 +908,7 @@ function showPage(pageId, navId) {
 
             <div class="song_card_last">
                 <div class="song_top">
-                    <div class="song_cover"><img src="春日影.jpg"/></div>
+                    <div class="song_cover"><img src="春日影.jpg" alt="春日影" /></div>
                     <div class="song_meta">
                         <div class="song_badge">第 3、7 話插曲 / 轉折點</div>
                         <div class="song_name">《春日影》</div>
@@ -751,7 +926,7 @@ function showPage(pageId, navId) {
 
             <div class="song_card">
                 <div class="song_top">
-                    <div class="song_cover"><img src="詩超絆.jpg"/></div>
+                    <div class="song_cover"><img src="詩超絆.jpg" alt="詩超絆" /></div>
                     <div class="song_meta">
                         <div class="song_badge">第 10 話插曲 / 靈魂重聚</div>
                         <div class="song_name">《詩超絆》</div>
@@ -767,7 +942,7 @@ function showPage(pageId, navId) {
 
             <div class="song_card">
                 <div class="song_top">
-                    <div class="song_cover"><img src="MAYOIUTA.png"/></div>
+                    <div class="song_cover"><img src="MAYOIUTA.png" alt="迷星叫" /></div>
                     <div class="song_meta">
                         <div class="song_badge">第 12 話插曲 / 原點曲</div>
                         <div class="song_name">《迷星叫》</div>
@@ -783,7 +958,7 @@ function showPage(pageId, navId) {
 
             <div class="song_card">
                 <div class="song_top">
-                    <div class="song_cover"><img src="迷路日々.jpg"/></div>
+                    <div class="song_cover"><img src="迷路日々.jpg" alt="迷路日々" /></div>
                     <div class="song_meta">
                         <div class="song_badge">第 12 話插曲 / 壓軸曲</div>
                         <div class="song_name">《迷路日々》</div>
@@ -799,7 +974,7 @@ function showPage(pageId, navId) {
 
             <div class="song_card_last">
                 <div class="song_top">
-                    <div class="song_cover"><img src="栞.jpg" alt="栞封面" /></div>
+                    <div class="song_cover"><img src="栞.jpg" alt="栞" /></div>
                     <div class="song_meta">
                         <div class="song_badge">動畫 ED / 片尾曲</div>
                         <div class="song_name">《栞》</div>
@@ -824,7 +999,7 @@ function showPage(pageId, navId) {
 
             <div class="ext_box_single">
                 <div class="ext_img_left">
-                    <img src="avemujika.png" width="920" height="580" />
+                    <img src="avemujika.png" alt="Ave Mujica" width="920" height="580" />
                 </div>
                 <div class="ext_info_right">
                     <div class="ext_tag_dark">SEQUEL ANIME / 續作動畫連動</div>
